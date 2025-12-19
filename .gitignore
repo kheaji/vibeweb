@@ -1,0 +1,41 @@
+# 개발 관련 파일
+진행메모장.txt
+ref/
+
+# OS 관련 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 에디터 관련 파일
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 로그 파일
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 의존성 디렉토리 (만약 나중에 사용할 경우)
+node_modules/
+bower_components/
+
+# 빌드 결과물 (만약 나중에 사용할 경우)
+dist/
+build/
+*.min.js
+*.min.css
+
+# 환경 변수 파일 (만약 나중에 사용할 경우)
+.env
+.env.local
+.env.*.local
+
+# 임시 파일
+*.tmp
+*.temp
+.cache/

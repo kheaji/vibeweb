@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시글 상세 - AI바이브웹</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <div class="header-container">
+            <h1 class="logo"><a href="index.html">AI바이브웹</a></h1>
+            <div class="header-nav">
+                <nav>
+                    <ul class="gnb">
+                        <li><a href="index.html#intro">소개</a></li>
+                        <li><a href="index.html#curriculum">커리큘럼</a></li>
+                        <li><a href="index.html#tech-stack">기술스택</a></li>
+                        <li><a href="index.html#benefits">기대효과</a></li>
+                        <li><a href="board.html">커뮤니티</a></li>
+                    </ul>
+                </nav>
+                <div class="header-auth-buttons">
+                    <a href="login.html" class="header-btn btn-login">로그인</a>
+                    <a href="signup.html" class="header-btn btn-signup">회원가입</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="board-page">
+        <section id="board-detail">
+            <div class="detail-container">
+                <!-- 게시글 헤더 -->
+                <div class="detail-header">
+                    <h2 class="detail-title" id="postTitle">로딩 중...</h2>
+                    <div class="detail-info">
+                        <div class="info-left">
+                            <span class="author" id="postAuthor">작성자: </span>
+                            <span class="divider">|</span>
+                            <span class="date" id="postDate">작성일: </span>
+                            <span class="divider">|</span>
+                            <span class="views" id="postViews">조회수: </span>
+                        </div>
+                        <div class="info-right" id="actionButtons" style="display: none;">
+                            <!-- 권한에 따라 동적으로 버튼이 표시됩니다 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 게시글 내용 -->
+                <div class="detail-content" id="postContent">
+                    <p>게시글을 불러오는 중...</p>
+                </div>
+
+                <!-- 댓글 섹션 -->
+                <div class="comments-section">
+                    <h3 class="comments-title">댓글 <span class="comment-count">3</span></h3>
+
+                    <!-- 댓글 작성 폼 -->
+                    <div class="comment-write">
+                        <textarea
+                            class="comment-input"
+                            placeholder="댓글을 입력하세요"
+                            rows="3"
+                        ></textarea>
+                        <button class="btn-comment-submit">댓글 작성</button>
+                    </div>
+
+                    <!-- 댓글 목록 -->
+                    <div class="comments-list">
+                        <!-- 댓글 1 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <span class="comment-author">사용자1</span>
+                                <span class="comment-date">2024-12-19 14:30</span>
+                            </div>
+                            <div class="comment-content">
+                                게시판 기능 추가 감사합니다! 잘 사용하겠습니다.
+                            </div>
+                            <div class="comment-actions">
+                                <button class="btn-comment-edit">수정</button>
+                                <button class="btn-comment-delete">삭제</button>
+                            </div>
+                        </div>
+
+                        <!-- 댓글 2 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <span class="comment-author">사용자2</span>
+                                <span class="comment-date">2024-12-19 15:20</span>
+                            </div>
+                            <div class="comment-content">
+                                디자인이 깔끔하네요!
+                            </div>
+                            <div class="comment-actions">
+                                <button class="btn-comment-edit">수정</button>
+                                <button class="btn-comment-delete">삭제</button>
+                            </div>
+                        </div>
+
+                        <!-- 댓글 3 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <span class="comment-author">사용자3</span>
+                                <span class="comment-date">2024-12-19 16:10</span>
+                            </div>
+                            <div class="comment-content">
+                                바이브코딩 강좌도 올려주세요!
+                            </div>
+                            <div class="comment-actions">
+                                <button class="btn-comment-edit">수정</button>
+                                <button class="btn-comment-delete">삭제</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 하단 버튼 -->
+                <div class="detail-footer">
+                    <button class="btn-list" onclick="location.href='board.html'">목록으로</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 AI바이브웹. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Top 버튼 -->
+    <button id="topBtn" class="top-btn">TOP</button>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- 인증 상태 표시 스크립트 -->
+    <script>
+        (function() {
+            // Supabase 클라이언트 초기화
+            const SUPABASE_URL = 'https://qaxttflpfsughtjjruwy.supabase.co';
+            const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFheHR0ZmxwZnN1Z2h0ampydXd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYxMDg3NjEsImV4cCI6MjA4MTY4NDc2MX0.kh40f-tW8NrPHACBX2PIFLBi7T2uVZvRRkzUKrFtIw8';
+
+            let supabaseClient;
+
+            // DOM 로드 완료 후 실행
+            document.addEventListener('DOMContentLoaded', async () => {
+                // Supabase 클라이언트 초기화
+                if (window.supabase) {
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                } else {
+                    console.error('Supabase CDN이 로드되지 않았습니다.');
+                    return;
+                }
+
+                // 헤더 업데이트
+                await updateHeader();
+
+                // 게시글 상세 정보 로드
+                await loadPostDetail();
+            });
+
+            // 페이지 로드 시 로그인 상태 확인 및 헤더 업데이트
+            async function updateHeader() {
+                if (!supabaseClient) return;
+
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                const authButtons = document.querySelector('.header-auth-buttons');
+
+                if (session && session.user && authButtons) {
+                    // 로그인된 경우 사용자 아이콘과 로그아웃 버튼 표시
+                    const emailInitial = session.user.email.charAt(0).toUpperCase();
+                    authButtons.innerHTML = `
+                        <div class="user-icon" title="${session.user.email}">${emailInitial}</div>
+                        <button onclick="handleLogout()" class="header-btn btn-login">로그아웃</button>
+                    `;
+                }
+            }
+
+            // 로그아웃 함수를 전역으로 등록
+            window.handleLogout = async function() {
+                if (!supabaseClient) return;
+
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) {
+                    alert('로그아웃 중 오류가 발생했습니다.');
+                } else {
+                    alert('로그아웃되었습니다.');
+                    location.reload();
+                }
+            };
+
+            // 게시글 상세 정보 로드
+            async function loadPostDetail() {
+                if (!supabaseClient) return;
+
+                try {
+                    // URL에서 게시글 ID 가져오기
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const postId = urlParams.get('id');
+
+                    if (!postId) {
+                        alert('잘못된 접근입니다.');
+                        location.href = 'board.html';
+                        return;
+                    }
+
+                    console.log('게시글 ID:', postId);
+
+                    // Supabase에서 게시글 가져오기
+                    const { data: post, error } = await supabaseClient
+                        .from('posts')
+                        .select('*')
+                        .eq('id', postId)
+                        .single();
+
+                    if (error) {
+                        console.error('게시글 로드 오류:', error);
+                        alert('게시글을 불러올 수 없습니다.');
+                        location.href = 'board.html';
+                        return;
+                    }
+
+                    if (!post) {
+                        alert('게시글을 찾을 수 없습니다.');
+                        location.href = 'board.html';
+                        return;
+                    }
+
+                    console.log('로드된 게시글:', post);
+
+                    // 조회수 증가
+                    await supabaseClient
+                        .from('posts')
+                        .update({ views: post.views + 1 })
+                        .eq('id', postId);
+
+                    // 게시글 정보 표시
+                    document.getElementById('postTitle').textContent = post.title;
+                    document.getElementById('postAuthor').textContent = `작성자: ${post.author_email.split('@')[0]}`;
+
+                    const createdDate = new Date(post.created_at).toLocaleDateString('ko-KR', {
+                        year: 'numeric',
+                        month: '2-digit',
+                        day: '2-digit'
+                    }).replace(/\. /g, '-').replace('.', '');
+                    document.getElementById('postDate').textContent = `작성일: ${createdDate}`;
+                    document.getElementById('postViews').textContent = `조회수: ${post.views + 1}`;
+
+                    // 게시글 내용 표시 (줄바꿈 유지)
+                    const contentDiv = document.getElementById('postContent');
+                    contentDiv.innerHTML = escapeHtml(post.content).replace(/\n/g, '<br>');
+
+                    // 현재 로그인한 사용자 정보 가져오기
+                    const { data: { session } } = await supabaseClient.auth.getSession();
+
+                    // 권한에 따라 버튼 표시
+                    if (session && session.user) {
+                        const currentUserId = session.user.id;
+                        const currentUserEmail = session.user.email;
+                        const isAuthor = currentUserId === post.author_id;
+                        const isAdmin = currentUserEmail.endsWith('@admin.com');
+
+                        const actionButtons = document.getElementById('actionButtons');
+
+                        if (isAuthor || isAdmin) {
+                            actionButtons.style.display = 'block';
+
+                            let buttonsHtml = '';
+
+                            // 작성자 본인이면 수정 버튼 표시
+                            if (isAuthor) {
+                                buttonsHtml += `<button class="btn-edit" onclick="handleEdit(${post.id})">수정</button>`;
+                            }
+
+                            // 작성자 본인이거나 관리자면 삭제 버튼 표시
+                            if (isAuthor || isAdmin) {
+                                buttonsHtml += `<button class="btn-delete" onclick="handleDelete(${post.id})">삭제</button>`;
+                            }
+
+                            actionButtons.innerHTML = buttonsHtml;
+                        }
+                    }
+                } catch (err) {
+                    console.error('게시글 로드 예외:', err);
+                    alert('오류가 발생했습니다.');
+                    location.href = 'board.html';
+                }
+            }
+
+            // HTML 이스케이프 함수 (XSS 방지)
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            // 수정 버튼 클릭 핸들러
+            window.handleEdit = function(postId) {
+                location.href = `board-edit.html?id=${postId}`;
+            };
+
+            // 삭제 버튼 클릭 핸들러
+            window.handleDelete = async function(postId) {
+                if (!supabaseClient) return;
+
+                if (!confirm('정말 이 게시글을 삭제하시겠습니까?')) {
+                    return;
+                }
+
+                try {
+                    console.log('게시글 삭제 시도:', postId);
+
+                    const { error } = await supabaseClient
+                        .from('posts')
+                        .delete()
+                        .eq('id', postId);
+
+                    if (error) {
+                        console.error('삭제 오류:', error);
+                        alert('게시글 삭제에 실패했습니다: ' + error.message);
+                        return;
+                    }
+
+                    alert('게시글이 삭제되었습니다.');
+                    location.href = 'board.html';
+                } catch (err) {
+                    console.error('삭제 예외:', err);
+                    alert('오류가 발생했습니다.');
+                }
+            };
+        })();
+    </script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
